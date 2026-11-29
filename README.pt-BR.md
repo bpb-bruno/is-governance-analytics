@@ -1,99 +1,212 @@
 # Arquitetura Analítica para Governança de Segurança da Informação
 
-> Implementação de referência, segura para portfólio, voltada a analytics governado, monitoramento da qualidade dos dados e automação de relatórios operacionais.
+> Arquitetura ponta a ponta para integração de dados, monitoramento operacional, estruturação de datasets, modelagem semântica, segurança de acesso e relatórios governados.
 
 [![Status](https://img.shields.io/badge/status-estudo%20de%20caso%20para%20portf%C3%B3lio-blue)](#status-do-projeto)
 [![Foco](https://img.shields.io/badge/foco-engenharia%20anal%C3%ADtica%20%7C%20governan%C3%A7a%20de%20dados-green)](#o-que-este-projeto-demonstra)
-[![Privacidade](https://img.shields.io/badge/dados-sint%C3%A9ticos%20%2F%20sanitizados-orange)](#dados-privacidade-e-seguran%C3%A7a)
+[![Tecnologias](https://img.shields.io/badge/tecnologias-power%20query%20%7C%20power%20bi%20%7C%20dax-orange)](#tecnologias-e-ferramentas)
+
+Versão em inglês: [English](README.md)
 
 ## Status do projeto
 
-Este repositório apresenta uma versão sanitizada e reproduzível de portfólio de uma iniciativa corporativa de analytics para Governança de Segurança da Informação.
+Este repositório apresenta uma versão sanitizada de portfólio de uma arquitetura analítica para Governança de Segurança da Informação.
 
-A solução original foi desenvolvida em um ambiente corporativo e incluía fontes, fluxos de trabalho, regras de negócio e dashboards confidenciais. Este repositório público **não deve** conter exportações corporativas, dados pessoais, credenciais, URLs internas, screenshots com informações sensíveis ou configurações proprietárias.
+O projeto representa um processo ponta a ponta composto por camadas de fontes, automações, transformação, datasets, modelos semânticos, controles de qualidade, segurança de acesso, monitoramento e dashboards. O Power BI é uma das camadas de entrega e consumo da arquitetura, não a totalidade da solução.
 
-A versão de portfólio utiliza dados sintéticos e nomes genéricos de fontes para demonstrar a arquitetura, as decisões de engenharia e as práticas de governança sem divulgar informações confidenciais.
+A versão publicada não contém dados corporativos verídicos. Os dados, nomes, exemplos e valores apresentados são sintéticos, fictícios ou generalizados para fins de demonstração. As informações apresentadas em imagens foram censuradas ou recriadas para impedir a exposição de dados, identificadores ou referências internas.
+
+<p align="center">
+<img
+    src="assets/architecture/03_Fluxograma.png"
+    alt="Fluxograma da arquitetura e do processo de governança"
+    width="60%"
+  >
+</p>
 
 ## Problema de negócio
 
-Equipes de governança frequentemente gerenciam controles, riscos, auditorias, planos de ação, exceções de políticas e campanhas de conscientização em múltiplos sistemas e planilhas. Quando essas fontes são consolidadas manualmente, surgem problemas recorrentes:
+Equipes de governança frequentemente gerenciam controles, riscos, auditorias, planos de ação, exceções de políticas e campanhas de conscientização por meio de múltiplas fontes, sistemas e planilhas. Quando essas informações são consolidadas manualmente, surgem problemas recorrentes:
 
-- registros duplicados e inconsistentes;
+- registros duplicados ou inconsistentes;
 
-- métricas divergentes entre equipes;
+- métricas divergentes entre áreas;
 
 - informações incompletas ou desatualizadas;
 
-- rastreabilidade limitada entre uma métrica do dashboard e sua origem;
+- baixa rastreabilidade entre uma métrica e sua origem;
 
-- atividades repetitivas de preparação de relatórios;
+- atividades repetitivas de consolidação e preparação de relatórios;
 
-- identificação lenta de pendências e problemas de qualidade dos dados.
+- dificuldade para identificar pendências e problemas de qualidade;
 
-Este projeto demonstra como transformar fontes operacionais heterogêneas em produtos analíticos governados, com validação, automação, modelos semânticos e dashboards orientados à decisão.
+- exposição de informações a usuários que não precisam acessá-las.
+
+A arquitetura foi estruturada para transformar fontes operacionais heterogêneas em informação analítica governada, com etapas controladas de ingestão, transformação, modelagem, validação, segurança e consumo.
+
+## Objetivos da arquitetura
+
+Os principais objetivos são:
+
+- organizar um processo analítico ponta a ponta;
+
+- padronizar fontes e regras de transformação;
+
+- estruturar datasets por domínio, audiência e necessidade de atualização;
+
+- aprimorar o modelo semântico e seus relacionamentos;
+
+- monitorar pendências, inconsistências e linhas incompletas;
+
+- reduzir a consolidação manual de informações;
+
+- controlar o acesso aos dados conforme a responsabilidade de cada usuário;
+
+- disponibilizar visões executivas e operacionais para apoiar decisões;
+
+- manter uma fonte de informação mais consistente, rastreável e governada.
+
+![Fluxograma do Processo](assets/architecture/03_Fluxograma_Zoom_1.png)
 
 ## Visão geral da solução
 
-A solução está organizada em uma arquitetura analítica composta por múltiplas camadas:
+A solução está organizada em seis camadas principais:
 
 ```mermaid
 flowchart LR
-    A[Fontes operacionais\nCSV, XLSX, APIs, listas] --> B[Ingestão e validação]
-    B --> C[Transformação e padronização]
-    C --> D[Modelos analíticos governados]
-    D --> E[Controles de qualidade e reconciliação]
-    D --> F[Modelos semânticos]
-    E --> G[Monitoramento da qualidade]
-    F --> H[Dashboards executivos e operacionais]
-    G --> H
-    H --> I[Apoio à decisão e acompanhamento]
+    A[1. Fontes de dados] --> B[2. Automações e atualizações]
+    B --> C[3. Transformação e padronização]
+    C --> D[4. Datasets e modelos semânticos]
+    D --> E[5. Controles de qualidade e segurança]
+    E --> F[6. Dashboards e monitoramento]
+    F --> G[Apoio à decisão e acompanhamento]
 ```
 
-A implementação pública foi dimensionada de forma proporcional ao objetivo do portfólio. O foco está em reprodutibilidade, qualidade dos dados, clareza do modelo e documentação, e não na reprodução de um ambiente corporativo proprietário.
+A arquitetura combina fontes estruturadas, processos de atualização, Power Query, modelos semânticos no Power BI, medidas DAX, controles de qualidade, Row-Level Security e dashboards para diferentes públicos.
 
-## Principais capacidades
+## Camadas da arquitetura
 
-### 1. Administração das fontes
+### 1. Fontes de dados
 
-A arquitetura de referência suporta múltiplas categorias de fontes, como:
+A arquitetura pode receber informações de diferentes categorias de fontes, como:
 
-- registros de controles e conformidade;
+- controles e conformidade;
 
-- agendas e resultados de auditoria;
+- auditorias e testes;
 
-- dados de remediação e planos de ação;
+- planos de ação e remediações;
 
-- registros de riscos e exceções;
+- riscos e exceções de políticas;
 
-- indicadores-chave de risco e desempenho;
+- indicadores-chave de risco;
 
-- resultados de campanhas de conscientização em segurança;
+- indicadores-chave de desempenho;
+
+- campanhas de conscientização em segurança;
 
 - dados de referência organizacionais.
 
-Neste repositório, todas as fontes são sintéticas ou sanitizadas.
+Na versão de portfólio, as fontes são sintéticas, fictícias ou generalizadas.
 
-### 2. Ingestão e transformação
+### 2. Automações e atualizações
 
-O pipeline demonstra como:
+As automações realizam a conexão entre as fontes e as camadas de tratamento e consumo. Entre as responsabilidades estão:
 
-- carregar arquivos estruturados e fontes tabulares;
+- atualização de registros;
+
+- criação, alteração e exclusão controlada de itens;
+
+- identificação de pendências;
+
+- tratamento de linhas incompletas;
+
+- consolidação de arquivos;
+
+- atualização dos datasets;
+
+- manutenção de informações necessárias aos relatórios.
+
+A arquitetura foi organizada para que cada processo seja executado conforme a necessidade do domínio, evitando atualizar todas as informações com a mesma frequência quando isso não é necessário.
+
+![Fluxograma do Processo](assets/improvements/02_Automacoes_1.png)
+
+### 3. Transformação e padronização
+
+A camada de transformação foi desenvolvida com Power Query para:
+
+- carregar fontes estruturadas e tabulares;
 
 - padronizar nomes de colunas e tipos de dados;
 
 - tratar registros ausentes e duplicados;
 
-- normalizar valores de status, risco e prioridade;
+- normalizar status, riscos e prioridades;
 
-- preservar metadados da origem;
+- organizar chaves e referências;
 
-- produzir tabelas analíticas reproduzíveis;
+- consolidar fontes relacionadas;
 
-- separar cargas de desenvolvimento e de produção.
+- preparar dados para os modelos semânticos;
 
-### 3. Controles de qualidade dos dados
+- diferenciar cargas de desenvolvimento e produção.
 
-A camada de qualidade foi projetada para identificar:
+![Fluxograma do Processo](assets/improvements/01_Ambiente_DEV_PROD.png)
+
+### 4. Datasets e modelos semânticos
+
+A arquitetura utiliza três datasets independentes, segmentados por domínio, audiência e necessidade de atualização. Essa separação evita que todos os processos dependam de uma única frequência de atualização e permite uma organização mais adequada do consumo analítico.
+
+| Dataset | Escopo principal | Frequência de atualização | Justificativa |
+| --- | --- | --- | --- |
+| Dataset 1 — Governança operacional | Controles, riscos, planos de ação, auditorias e indicadores operacionais | A cada 1 hora | Atender ao acompanhamento frequente de pendências e mudanças operacionais |
+| Dataset 2 — Campanhas de conscientização | Resultados e indicadores de campanhas de segurança | Mensal | Atualização compatível com o ciclo de acompanhamento das campanhas |
+| Dataset 3 — Exceções e informações periódicas | Exceções de políticas e informações de consolidação periódica | Semanal | Dados com menor necessidade de atualização e acompanhamento por ciclo semanal |
+
+A segmentação dos datasets também contribui para:
+
+- reduzir atualizações desnecessárias;
+
+- organizar o conteúdo por processo e audiência;
+
+- facilitar a administração do modelo;
+
+- controlar melhor a performance;
+
+- aplicar permissões de acesso de maneira mais adequada;
+
+- tornar as frequências de atualização compatíveis com a necessidade real de cada domínio.
+
+#### Evolução do modelo semântico
+
+Em uma etapa inicial, o modelo semântico não apresentava uma lógica adequada para a organização dos relacionamentos entre tabelas. Essa estrutura dificultava a navegação pelo modelo, a manutenção das medidas e a compreensão das dependências entre fatos, dimensões e tabelas auxiliares.
+
+| Modelo inicial |  | Modelo reorganizado |  | Modelo final |
+|---|:---:|---|:---:|---|
+| <img src="assets/architecture/01_Modelo_Semantico_1.png" alt="Modelo semântico inicial" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_2.png" alt="Modelo semântico reorganizado" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_3.png" alt="Modelo semântico final" width="240"> |
+
+Como evolução, o modelo foi reorganizado segundo uma lógica de **esquema snowflake**, com maior separação entre entidades, dimensões, tabelas de referência e estruturas auxiliares. 
+
+![Fluxograma do Processo](assets/architecture/01_Modelo_Semantico_4.png)
+
+Essa reorganização proporcionou:
+
+- relacionamentos mais claros;
+
+- melhor separação de responsabilidades entre tabelas;
+
+- estrutura mais fácil de navegar e manter;
+
+- maior coerência na organização dos dados;
+
+- melhor compreensão das dependências do modelo;
+
+- base mais adequada para segmentar os datasets conforme a frequência de atualização.
+
+Na sequência, dois datasets adicionais foram segmentados a partir do modelo principal para atender domínios com necessidades de atualização diferentes. O resultado foi uma arquitetura com três datasets independentes, cada um associado à sua finalidade, audiência e periodicidade.
+
+### 5. Controles de qualidade e segurança
+
+A camada de qualidade foi estruturada para identificar e acompanhar:
 
 - campos obrigatórios vazios;
 
@@ -105,37 +218,45 @@ A camada de qualidade foi projetada para identificar:
 
 - registros órfãos;
 
-- alterações inesperadas de schema;
+- divergências entre fontes relacionadas;
 
-- divergências entre sistemas relacionados;
+- informações desatualizadas;
 
-- registros desatualizados ou incompletos.
+- pendências em processos de governança;
 
-Os resultados da qualidade são expostos como registros auditáveis, em vez de ficarem ocultos dentro dos cálculos dos dashboards.
+- linhas incompletas que não deveriam chegar ao consumo analítico.
 
-### 4. Modelos analíticos governados
+Os resultados das verificações são disponibilizados para acompanhamento, permitindo que os problemas sejam tratados antes ou durante o consumo dos indicadores.
 
-A versão de portfólio segue uma abordagem de modelagem dimensional, com separação clara entre:
+![Fluxograma do Processo](assets/improvements/03_Automacoes_2_Monitoramento.png)
 
-- fatos;
+#### Segurança de acesso com RLS
 
-- dimensões;
+Foi aplicada uma segunda linha de segurança por meio de **Row-Level Security (RLS)** para segmentar o acesso aos dados conforme o perfil e a responsabilidade de cada usuário.
 
-- tabelas de referência;
+A implementação permite:
 
-- metadados operacionais;
+- controlar quais registros cada usuário pode visualizar;
 
-- resultados de qualidade;
+- restringir o acesso conforme a área, processo ou responsabilidade;
 
-- definições de métricas.
+- permitir que gestores visualizem as informações das suas respectivas equipes;
 
-Diferentes domínios podem ser mantidos em modelos separados quando possuem públicos, requisitos de segurança ou frequências de atualização distintos. Exemplos incluem operações de governança, campanhas de conscientização e exceções de políticas.
+- evitar que um usuário tenha acesso a registros fora do seu escopo;
 
-### 5. Dashboards orientados à decisão
+- aplicar o princípio do menor privilégio;
 
-A camada analítica pode apoiar visões de:
+- centralizar regras de acesso no modelo semântico;
 
-- status executivo;
+- preservar uma experiência de análise personalizada por perfil.
+
+A RLS não substitui os controles de acesso da plataforma. Ela funciona como uma camada adicional de segurança aplicada ao nível de linha dos dados, complementando as permissões de workspace, dataset, relatório e ambiente.
+
+### 6. Dashboards e monitoramento
+
+A camada de consumo disponibiliza visões para diferentes públicos e necessidades, incluindo:
+
+- acompanhamento executivo;
 
 - controles e remediações;
 
@@ -149,151 +270,99 @@ A camada analítica pode apoiar visões de:
 
 - campanhas de conscientização;
 
-- pendências e monitoramento da qualidade dos dados.
+- pendências e qualidade dos dados;
 
-O dashboard não é o produto principal. Sua finalidade é tornar a informação governada útil para priorização e acompanhamento.
+- acompanhamento por equipe e gestor.
 
-## O que este projeto demonstra
+![Fluxograma do Processo](assets/architecture/02_Integracao_ServiceNow.png)
 
-Este projeto demonstra experiência prática com:
+### Evolução do relatório executivo
 
-- engenharia analítica;
+Anteriormente, o relatório executivo era montado em slides estáticos do PowerPoint. O time precisava consultar diferentes dashboards, localizar percentuais e números atualizados e transferir manualmente essas informações para a apresentação.
 
-- modelagem dimensional;
+Como evolução, os slides passaram a conter dashboards do Power BI incorporados ao PowerPoint. Dessa forma, os principais indicadores são atualizados automaticamente a partir do dataset, reduzindo o tempo gasto na busca, conferência e transcrição manual de números para a apresentação executiva.
 
-- integração de múltiplas fontes;
+O conteúdo textual do discurso apresentado à diretoria continua sendo ajustado manualmente, pois depende do contexto e da interpretação do período. Para apoiar essa etapa, o texto é mantido em uma lista do SharePoint conectada ao dataset. Assim, o dashboard pode apresentar os indicadores atualizados junto com a narrativa correspondente, mantendo a flexibilidade necessária para a comunicação executiva sem perder a automatização dos dados.
 
-- gestão da qualidade dos dados;
+Esse fluxo combina:
 
-- padronização de métricas;
+- dashboards do Power BI incorporados aos slides;
 
-- automação operacional;
+- atualização automática dos indicadores a partir dos datasets;
 
-- relatórios orientados à governança;
+- redução da consolidação manual de percentuais e números;
 
-- reconciliação entre sistemas de origem;
+- lista do SharePoint como fonte do texto executivo;
 
-- separação entre desenvolvimento e produção;
+- separação entre dados automatizados e interpretação gerencial;
 
-- melhoria de processos com impacto mensurável;
+- maior consistência entre o dashboard e a apresentação utilizada com a diretoria.
 
-- comunicação entre públicos técnicos e não técnicos.
-
-## Posicionamento no portfólio
-
-Dentro do roadmap de portfólio proposto, este projeto se encaixa principalmente em:
-
-### Enquadramento principal: DataTrust Pipeline
-
-É uma base forte para um produto de dados governado, pois inclui ingestão, validação, transformação, controles de qualidade, modelos semânticos e documentação orientada à linhagem.
-
-### Enquadramento secundário: ContractGuard
-
-Os componentes de reconciliação e os aspectos relacionados a alterações de schema podem evoluir para um módulo específico de contratos de dados e análise de impacto. Essa evolução deve ser desenvolvida como uma extensão separada, evitando tornar o projeto atual desnecessariamente complexo.
-
-### Capacidade relacionada: automação operacional
-
-A automação de relatórios, atualizações e verificações de qualidade é uma capacidade relevante por si só. Ela pode ser apresentada como um estudo de caso de automação, mas o projeto não deve ser descrito como uma aplicação de IA enquanto não houver uma camada de IA implementada e avaliada separadamente.
-
-### Atualmente não se enquadra em PolicyLens ou TrustEval Lab
-
-O projeto atual não demonstra geração aumentada por recuperação — RAG —, avaliação de LLMs ou testes de segurança de IA. Essas capacidades devem permanecer em projetos separados para manter uma narrativa de portfólio clara e credível.
+![Fluxograma do Processo](assets/improvements/04_Paineis_Status_Report.png)
 
 ## Arquitetura de referência
 
 ```
-Fontes sintéticas / sanitizadas
+Fontes de dados
         |
         v
-Camada de ingestão
+Automações e processos de atualização
         |
         v
-Regras de validação e qualidade dos dados
+Power Query: ingestão, tratamento e padronização
         |
         v
-Tabelas padronizadas de staging
+Modelo semântico em esquema snowflake
+        |
+        +--> Dataset 1: atualização a cada 1 hora
+        |
+        +--> Dataset 2: atualização mensal
+        |
+        +--> Dataset 3: atualização semanal
         |
         v
-Modelos analíticos dimensionais
-        |
-        +--> Relatórios de reconciliação e qualidade
-        |
-        +--> Catálogo e definições de métricas
+Controles de qualidade e reconciliação
         |
         v
-Camada semântica
+RLS e segmentação de acessos
         |
         v
-Dashboards operacionais e executivos
+Dashboards, monitoramento e apoio à decisão
 ```
-
-## Estrutura sugerida do repositório
-
-```
-is-governance-analytics/
-├── app/
-│   └── dashboard/
-├── data/
-│   ├── sample/
-│   └── generated/
-├── docs/
-│   ├── architecture.md
-│   ├── data-dictionary.md
-│   ├── metric-catalogue.md
-│   └── privacy-and-security.md
-├── pipeline/
-│   ├── ingest.py
-│   ├── validate.py
-│   ├── transform.py
-│   └── reconcile.py
-├── quality/
-│   ├── rules.py
-│   └── reports.py
-├── models/
-├── tests/
-├── .github/
-│   └── workflows/
-├── .env.example
-├── .gitignore
-├── pyproject.toml
-├── LICENSE
-├── SECURITY.md
-└── README.md
-```
-
-A estrutura exata deve ser ajustada à implementação real. Não declare diretórios, testes, dashboards ou ferramentas que não estejam presentes no repositório.
 
 ## Modelo de dados
 
-Um modelo de dados público possível inclui as seguintes entidades genéricas:
+A arquitetura pode ser organizada por entidades analíticas genéricas, como:
 
-- `fact_controls`;
+- fatos de controles;
 
-- `fact_action_plans`;
+- fatos de planos de ação;
 
-- `fact_audits`;
+- fatos de auditorias;
 
-- `fact_policy_exceptions`;
+- fatos de exceções de políticas;
 
-- `fact_awareness_campaigns`;
+- fatos de campanhas de conscientização;
 
-- `dim_date`;
+- dimensões de data;
 
-- `dim_process`;
+- dimensões de processo;
 
-- `dim_owner`;
+- dimensões de responsáveis;
 
-- `dim_risk`;
+- dimensões de risco;
 
-- `dim_status`;
+- dimensões de status;
 
-- `dim_source`;
+- dimensões de origem;
 
-- `quality_results`;
+- resultados de qualidade;
 
-- `metric_definitions`.
+- definições de métricas;
 
-Cada tabela deve documentar:
+- tabelas auxiliares de segurança e acesso.
+
+Cada tabela ou entidade deve documentar:
 
 - finalidade de negócio;
 
@@ -309,11 +378,13 @@ Cada tabela deve documentar:
 
 - regras de qualidade;
 
+- aplicação de segurança;
+
 - limitações conhecidas.
 
 ## Estratégia de qualidade e validação
 
-A versão pública deve incluir testes automatizados para as regras de negócio mais importantes, incluindo:
+As regras de qualidade devem verificar, no mínimo:
 
 - campos obrigatórios não vazios;
 
@@ -327,184 +398,84 @@ A versão pública deve incluir testes automatizados para as regras de negócio 
 
 - categorias de risco utilizando a escala documentada;
 
-- divergências de reconciliação entre fontes sendo reportadas;
+- divergências entre fontes relacionadas;
 
-- definições de métricas compatíveis com os cálculos implementados.
+- atualização adequada conforme a periodicidade do dataset;
 
-Exemplo de resultado de validação:
+- aplicação correta das regras de RLS;
 
-```
-Dataset: policy_exceptions
-ID da execução: 2026-portfolio-demo-001
-Linhas recebidas: 1.000
-Linhas aceitas: 972
-Linhas rejeitadas: 28
-Score de qualidade: 97,2%
-Problemas críticos: 0
-Alertas: 3
-```
-
-Os valores acima são apenas ilustrativos. Substitua-os pelos resultados produzidos pelo dataset sintético público.
+- correspondência entre definições de métricas e medidas DAX.
 
 ## Medição do impacto operacional
 
-A iniciativa original demonstrou valor por meio da redução da consolidação manual e da automação de atividades de atualização e geração de relatórios. Na versão pública, o impacto deve ser medido por meio de um cenário reproduzível antes e depois:
+A arquitetura foi concebida para reduzir atividades manuais de consolidação, atualização, reconciliação e preparação de relatórios. Para fins de demonstração deste estudo de caso, a tabela abaixo apresenta **valores fictícios e ilustrativos**, criados para representar o impacto potencial da automação. Eles não correspondem a dados corporativos verídicos.
 
-| Atividade | Linha de base manual | Processo automatizado | Melhoria |
-| --- | --- | --- | --- |
-| Consolidação das fontes | A medir | A medir | A calcular |
-| Revisão da qualidade dos dados | A medir | A medir | A calcular |
-| Preparação dos relatórios | A medir | A medir | A calcular |
-| Reconciliação | A medir | A medir | A calcular |
+| Atividade | Linha de base manual | Processo automatizado | Redução estimada | Ganho anual ilustrativo |
+| --- | --- | --- | --- | --- |
+| Consolidação de relatórios operacionais | 6 h por semana | 1 h por semana | 83,3% | 260 h/ano |
+| Consolidação de campanhas de conscientização | 5 h por mês | 1 h por mês | 80,0% | 48 h/ano |
+| Atualização e análise de exceções | 3 h por mês | 0,75 h por mês | 75,0% | 27 h/ano |
+| Verificação de pendências e qualidade | 4 h por semana | 1 h por semana | 75,0% | 156 h/ano |
+| **Total ilustrativo** | — | — | — | **491 h/ano** |
 
-Não copie números internos de produtividade para o repositório público sem autorização explícita para divulgá-los.
+O valor total acima é uma referência fictícia para demonstrar como o impacto pode ser calculado. Em uma aplicação real, as horas devem ser substituídas por medições autorizadas, documentadas e reproduzíveis.
 
-## Configuração local
+## Tecnologias e ferramentas
 
-### Requisitos
+- Power Query;
 
-- Python 3.11 ou superior;
+- Power Automate;
 
-- Git;
+- Microsoft Power BI;
 
-- opcionalmente: Docker;
+- DAX;
 
-- opcionalmente: Power BI Desktop ou outra ferramenta de visualização compatível, caso um arquivo de dashboard seja incluído separadamente.
+- Sharepoint;
 
-### Instalação
+- OneDrive;
 
-```bash
-git clone https://github.com/<seu-usuario>/is-governance-analytics.git
-cd is-governance-analytics
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-pip install -e ".[dev]"
-```
+- modelos semânticos;
 
-### Configuração
+- esquema snowflake;
 
-Copie o arquivo de configuração de exemplo:
+- Row-Level Security (RLS);
 
-```bash
-cp .env.example .env
-```
+- automações de atualização;
 
-Nunca coloque credenciais, tokens de acesso, URLs internas ou strings de conexão corporativas no arquivo `.env`, em notebooks ou em arquivos versionados.
+- fontes tabulares e listas estruturadas;
 
-### Gerar dados de exemplo
+- documentação de arquitetura e processos.
 
-```bash
-python -m pipeline.generate_sample_data
-```
-
-### Executar a validação
-
-```bash
-python -m pipeline.validate
-```
-
-### Executar o pipeline de transformação
-
-```bash
-python -m pipeline.run
-```
-
-### Executar os testes
-
-```bash
-pytest
-```
-
-### Iniciar o dashboard
-
-```bash
-streamlit run app/dashboard/main.py
-```
-
-Os comandos acima representam uma interface-alvo para a versão pública. Eles devem ser atualizados para refletir a implementação real antes da publicação.
 
 ## Dados, privacidade e segurança
 
-A documentação original contém a classificação `INTERNAL USE ONLY`. Antes de publicar qualquer repositório ou screenshot, faça uma revisão formal de liberação.
+Nenhum dado corporativo verídico é publicado neste repositório. As informações utilizadas são fictícias, sintéticas, generalizadas ou recriadas para fins de portfólio.
 
-O repositório público não deve conter:
+As imagens incluídas no projeto foram censuradas ou recriadas para evitar a exposição de:
 
-- arquivos de fontes corporativas;
+- dados pessoais;
 
-- dados pessoais ou de colaboradores;
+- nomes de colaboradores;
 
-- nomes e URLs de sistemas internos;
+- identificadores reais;
 
-- detalhes de controle de acesso;
+- URLs internas;
 
-- credenciais e chaves de API;
+- credenciais ou tokens;
 
-- regras de negócio proprietárias;
+- nomes de ambientes corporativos;
 
-- screenshots internos;
+- regras proprietárias;
 
-- números operacionais exatos quando forem confidenciais;
+- detalhes de infraestrutura;
 
-- dashboards exportados contendo informações organizacionais.
+- informações de acesso;
 
-Utilize dados sintéticos, nomes genéricos de fontes e screenshots recriados. Se o projeto for baseado em experiência profissional, descreva-o como um **estudo de caso de portfólio sanitizado** e diferencie claramente:
+- dados organizacionais confidenciais.
 
-- o que foi implementado no ambiente original;
-
-- o que foi reproduzido neste repositório;
-
-- o que é ilustrativo;
-
-- o que não pode ser divulgado.
-
-## Limitações
-
-Esta versão de portfólio não afirma reproduzir o ambiente corporativo original. Ela não fornece:
-
-- acesso a sistemas corporativos;
-
-- credenciais de produção;
-
-- dados organizacionais reais;
-
-- uma plataforma de dados corporativa completa;
-
-- evidências formais de certificação ou conformidade;
-
-- garantias de serviço em nível de produção.
-
-A solução é uma demonstração de portfólio de práticas de arquitetura, engenharia analítica e governança.
-
-## Roadmap
-
-- [ ] Adicionar geradores de fontes sintéticas;
-
-- [ ] Adicionar validação de schema e contratos de dados;
-
-- [ ] Adicionar relatórios automatizados de reconciliação;
-
-- [ ] Adicionar catálogo de métricas;
-
-- [ ] Adicionar documentação de linhagem dos dados;
-
-- [ ] Adicionar testes unitários e de integração;
-
-- [ ] Adicionar GitHub Actions para execução do pipeline;
-
-- [ ] Adicionar dashboard de qualidade em Streamlit;
-
-- [ ] Adicionar uma demonstração pública no Hugging Face Spaces;
-
-- [ ] Adicionar um módulo específico de análise de impacto de schema inspirado no ContractGuard;
-
-- [ ] Avaliar se um assistente de IA deve ser desenvolvido como um projeto separado do tipo PolicyLens.
 
 ## Autor
 
 **Bruno P. Brito**
 
-Profissional generalista de Dados e IA, com foco em engenharia analítica, governança de dados, produtos de dados confiáveis e soluções de apoio à decisão.
-
-## Licença
-
-Escolha uma licença somente depois de confirmar que todo o código e todos os recursos podem ser publicados. Dados sintéticos e código de portfólio desenvolvido originalmente podem utilizar uma licença open source, mas materiais corporativos não devem ser redistribuídos sem autorização.
+Profissional generalista de Dados e IA, com foco em engenharia analítica, governança de dados, Power BI, modelagem semântica, qualidade de dados e soluções de apoio à decisão.
