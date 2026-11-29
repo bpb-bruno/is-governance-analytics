@@ -1,510 +1,364 @@
-# Information Security Governance Analytics Architecture
+# Analytics Architecture for Information Security Governance
 
-> A portfolio-safe reference implementation for governed analytics, data quality monitoring and operational reporting automation.
+> End-to-end architecture for source integration, operational automation, dataset design, semantic modelling, access security and governed reporting.
 
 [![Status](https://img.shields.io/badge/status-portfolio%20case%20study-blue)](#project-status)
 [![Focus](https://img.shields.io/badge/focus-analytics%20engineering%20%7C%20data%20governance-green)](#what-this-project-demonstrates)
-[![Privacy](https://img.shields.io/badge/data-synthetic%20%2F%20sanitized-orange)](#data-privacy-and-security)
+[![Technologies](https://img.shields.io/badge/technologies-power%20query%20%7C%20power%20bi%20%7C%20dax-orange)](#technologies-and-tools)
+
+Portuguese version: [Português](README.pt-BR.md)
 
 ## Project status
 
-This repository presents a sanitized and reproducible portfolio version of an enterprise Information Security Governance analytics initiative.
+This repository presents an anonymised portfolio version of an analytics architecture for Information Security Governance.
 
-The original solution was developed in a corporate environment and included confidential sources, workflows, business rules and dashboards. This public repository must **not** contain corporate exports, personal data, credentials, internal URLs, screenshots with sensitive information or proprietary configuration.
+The project represents an end-to-end process built from layers of sources, automation, transformation, datasets, semantic models, quality controls, access security, monitoring and dashboards. Power BI is one delivery and consumption layer of the architecture, not the whole solution.
 
-The portfolio version uses synthetic data and generic source names to demonstrate the architecture, engineering decisions and governance practices without disclosing confidential information.
+The published version contains no real corporate data. The data, names, examples and values shown are synthetic, fictitious or generalised for demonstration purposes. Information presented in images was censored or recreated to prevent the exposure of data, identifiers or internal references.
 
-## Business problem
+<p align="center">
+<img
+    src="assets/architecture/03_Fluxograma.png"
+    alt="Flowchart of the architecture and governance process"
+    width="60%"
+  >
+</p>
 
-Governance teams often manage controls, risks, audits, action plans, policy exceptions and awareness campaigns across multiple systems and spreadsheets. When these sources are consolidated manually, common problems emerge:
+## Intended audience
 
-- duplicated and inconsistent records;
+This document was written for four readers.
 
-- conflicting metrics between teams;
+**Technical recruiters** who need to assess the scope and depth of the work quickly. For them, the sections "What this project demonstrates" and "Operational impact" carry the essentials.
 
-- incomplete or stale information;
+**Data architects and engineers** who want to understand modelling decisions, dataset segmentation, environment control and quality handling. For them, the layers and data model sections go into technical detail.
 
-- limited traceability from a dashboard metric to its source;
+**Governance, risk and compliance managers** who want to understand what the solution delivers and how information is controlled. For them, the sources, quality and access security sections are the path.
 
-- repetitive reporting work;
-
-- slow identification of pending actions and data-quality issues.
-
-This project demonstrates how to turn heterogeneous operational sources into governed analytical products with validation, automation, semantic models and decision-oriented dashboards.
-
-## Solution overview
-
-The solution is organized as a multi-layer analytics architecture:
-
-```mermaid
-flowchart LR
-    A[Operational sources\nCSV, XLSX, APIs, lists] --> B[Ingestion and validation]
-    B --> C[Transformation and standardization]
-    C --> D[Governed analytical models]
-    D --> E[Quality and reconciliation checks]
-    D --> F[Semantic models]
-    E --> G[Quality monitoring]
-    F --> H[Executive and operational dashboards]
-    G --> H
-    H --> I[Decision support and follow-up]
-```
-
-The public implementation is intentionally proportional to the portfolio objective. It focuses on reproducibility, data quality, model clarity and documentation rather than reproducing a proprietary enterprise environment.
-
-## Main capabilities
-
-### 1. Source administration
-
-The reference architecture supports multiple source categories, such as:
-
-- control and compliance records;
-
-- audit schedules and findings;
-
-- remediation and action-plan data;
-
-- risk and exception records;
-
-- key risk and performance indicators;
-
-- security-awareness campaign results;
-
-- organizational reference data.
-
-In this repository, all sources are synthetic or sanitized.
-
-### 2. Ingestion and transformation
-
-The pipeline demonstrates how to:
-
-- load structured files and tabular sources;
-
-- standardize column names and data types;
-
-- handle missing and duplicated records;
-
-- normalize status, risk and priority values;
-
-- preserve source metadata;
-
-- produce reproducible analytical tables;
-
-- separate development and production-sized loads.
-
-### 3. Data-quality controls
-
-The quality layer is designed to identify:
-
-- blank required fields;
-
-- duplicated business keys;
-
-- invalid dates;
-
-- inconsistent status values;
-
-- orphan records;
-
-- unexpected schema changes;
-
-- mismatches between related source systems;
-
-- stale or incomplete records.
-
-Quality results are exposed as auditable records rather than hidden inside dashboard calculations.
-
-### 4. Governed analytical models
-
-The portfolio implementation follows a dimensional modelling approach with a clear separation between:
-
-- facts;
-
-- dimensions;
-
-- reference tables;
-
-- operational metadata;
-
-- quality results;
-
-- metric definitions.
-
-Separate subject areas may be maintained when they have different audiences, security requirements or refresh patterns. Examples include governance operations, awareness campaigns and policy exceptions.
-
-### 5. Decision-oriented dashboards
-
-The analytical layer can support views for:
-
-- executive status;
-
-- controls and remediation;
-
-- audits and testing;
-
-- risks and exceptions;
-
-- key risk indicators;
-
-- key performance indicators;
-
-- awareness campaigns;
-
-- pending items and data-quality monitoring.
-
-The dashboard is not the main product. Its purpose is to make governed information useful for prioritization and follow-up.
+**BI professionals moving into architecture**, looking for an example of layered organisation applied to a real GRC domain.
 
 ## What this project demonstrates
 
-This project demonstrates practical experience with:
+| Layer | Volume | Content |
+| --- | --- | --- |
+| 1. Data sources | 55 origins | GRC platform reports, CMDB and approval extracts, evidence library, governance lists and campaign data |
+| 2. Automation | 49 flows | 11 monitoring, 6 creation, 6 update, 23 deletion, 1 Power Query consolidation and 2 standalone monitoring flows |
+| 3. Datasets | 3 datasets and 51 tables | Main model with 39 tables plus two domain-segmented datasets |
+| 4. PBIX files | 8 files | Navigation, Executive, Audit, Control Governance, Indicator, GRC Status Report, Phishing and Policy Exception |
+| 5. Primary views | 17 dashboards | Entry screen for each process (38.64% of total) |
+| 6. Secondary views | 27 dashboards | Detail, audit and investigation views (61.36% of total) |
 
-- analytics engineering;
+The result is **44 governed dashboards** fed by a single source, with a measured gain of **420 hours per year**, equivalent to **0.205 FTE**.
 
-- dimensional modelling;
+## Business problem
 
-- multi-source data integration;
+Governance teams frequently manage controls, risks, audits, action plans, policy exceptions and awareness campaigns across multiple sources, systems and spreadsheets. When this information is consolidated manually, recurring problems appear:
 
-- data-quality management;
+- duplicated or inconsistent records;
+- metrics that diverge between areas;
+- incomplete or outdated information;
+- weak traceability between a metric and its origin;
+- repetitive consolidation and report preparation work;
+- difficulty identifying overdue items and quality issues;
+- exposure of information to users who do not need it.
 
-- metric standardization;
+The architecture was structured to turn heterogeneous operational sources into governed analytical information, with controlled stages of ingestion, transformation, modelling, validation, security and consumption.
 
-- operational automation;
+## Architecture goals
 
-- governance-oriented reporting;
+The main goals are:
 
-- reconciliation between source systems;
+- organise an end-to-end analytical process;
+- standardise sources and transformation rules;
+- structure datasets by domain, audience and refresh need;
+- improve the semantic model and its relationships;
+- monitor overdue items, inconsistencies and incomplete rows;
+- reduce manual consolidation of information;
+- control data access according to each user's responsibility;
+- deliver executive and operational views to support decisions;
+- keep a more consistent, traceable and governed information source.
 
-- development and production separation;
+![Process flowchart](assets/architecture/03_Fluxograma_Zoom_1.png)
 
-- measurable process improvement;
+## Solution overview
 
-- communication between technical and non-technical stakeholders.
+The solution is organised into six main layers:
 
-## Portfolio positioning
-
-Within the proposed portfolio roadmap, this project fits primarily into:
-
-### Primary fit: DataTrust Pipeline
-
-It is a strong real-world foundation for a governed data product because it includes ingestion, validation, transformation, data-quality controls, semantic models and lineage-oriented documentation.
-
-### Secondary fit: ContractGuard
-
-The reconciliation and schema-change aspects can evolve into a focused data-contract and impact-analysis module. This should be developed as a separate extension rather than making the current project unnecessarily complex.
-
-### Related capability: operational automation
-
-The automation of reporting, refresh and quality checks is a relevant capability in its own right. It can be presented as an automation case study, but the project should not be described as an AI application unless an AI layer is added and evaluated separately.
-
-### Not currently a fit for PolicyLens or TrustEval Lab
-
-The current project does not demonstrate retrieval-augmented generation, LLM evaluation or AI safety testing. Those capabilities should remain separate projects so that the portfolio narrative stays clear and credible.
-
-## Reference architecture
-
-```
-Synthetic / sanitized sources
-        |
-        v
-Ingestion layer
-        |
-        v
-Validation and data-quality rules
-        |
-        v
-Standardized staging tables
-        |
-        v
-Dimensional analytical models
-        |
-        +--> Reconciliation and quality reports
-        |
-        +--> Metric catalogue and definitions
-        |
-        v
-Semantic layer
-        |
-        v
-Operational and executive dashboards
+```mermaid
+flowchart LR
+    A[1. Data sources] --> B[2. Automation and refresh]
+    B --> C[3. Transformation and standardisation]
+    C --> D[4. Datasets and semantic models]
+    D --> E[5. Quality and security controls]
+    E --> F[6. Dashboards and monitoring]
+    F --> G[Decision support and tracking]
 ```
 
-## Suggested repository structure
+The architecture combines structured sources, refresh processes, Power Query, Power BI semantic models, DAX measures, quality controls, Row-Level Security and dashboards for different audiences.
 
-```
-is-governance-analytics/
-├── app/
-│   └── dashboard/
-├── data/
-│   ├── sample/
-│   └── generated/
-├── docs/
-│   ├── architecture.md
-│   ├── data-dictionary.md
-│   ├── metric-catalogue.md
-│   └── privacy-and-security.md
-├── pipeline/
-│   ├── ingest.py
-│   ├── validate.py
-│   ├── transform.py
-│   └── reconcile.py
-├── quality/
-│   ├── rules.py
-│   └── reports.py
-├── models/
-├── tests/
-├── .github/
-│   └── workflows/
-├── .env.example
-├── .gitignore
-├── pyproject.toml
-├── LICENSE
-├── SECURITY.md
-└── README.md
-```
+## Architecture layers
 
-The exact structure should be adjusted to the real implementation. Do not claim folders, tests, dashboards or tools that are not present in the repository.
+### 1. Data sources
+
+The 55 origins are organised into eight groups.
+
+- GRC platform reports: controls, remediation tasks, application and component relationships, policy exception approval flow and affected configuration items;
+- governance planning boards;
+- evidence library: control documents and audit, KRI and KPI evidence;
+- consolidated phishing campaign base and monthly raw data archive;
+- direct extracts from CMDB, compliance, approvals and task–configuration item relationships;
+- schedules and tasks extracted from the work planning tool;
+- intermediate analysis and consolidation bases;
+- 29 governance lists covering action plans, risks, KRIs, KPIs, controls, exceptions, service accounts and audit scope.
+
+### 2. Automation and refresh
+
+The 49 flows connect the sources to the processing and consumption layers, split by intent: **11 monitoring**, **6 creation**, **6 update**, **23 deletion**, **1 Power Query consolidation** and **2 standalone monitoring flows**.
+
+Responsibilities include refreshing records, controlled creation, change and deletion of items, identifying overdue items, handling incomplete rows, consolidating files and maintaining the information required by reports.
+
+Each process runs according to its domain need, avoiding a single refresh frequency for everything when that is not necessary. The highest-volume flow processes **1,168 records** and updates **256 items in under 6 minutes**, writing only what changed, which represented a **57.72% reduction** in execution time.
+
+![Process flowchart](assets/improvements/02_Automacoes_1.png)
+
+### 3. Transformation and standardisation
+
+The transformation layer was built in Power Query to:
+
+- load structured and tabular sources;
+- standardise column names and data types;
+- handle missing and duplicated records;
+- normalise statuses, risks and priorities;
+- organise keys and references;
+- consolidate related sources;
+- prepare data for the semantic models;
+- separate development and production loads.
+
+Environment control uses a single parameter, `Modo`, which switches between DEV and PROD. In DEV, loading is capped by a row restriction expression, which reduces crashes during editing and shortens load time. The operating rule is simple: DEV while editing, PROD when publishing.
+
+![Process flowchart](assets/improvements/01_Ambiente_DEV_PROD.png)
+
+### 4. Datasets and semantic models
+
+The architecture uses three independent datasets, segmented by domain, audience and refresh need. This separation stops every process from depending on a single refresh frequency and allows a more appropriate organisation of analytical consumption.
+
+| Dataset | Main scope | Tables | Refresh frequency | Rationale |
+| --- | --- | --- | --- | --- |
+| Dataset 1 — Operational governance | Controls, risks, action plans, audits and operational indicators | 39 | Every 1 hour | Support frequent tracking of overdue items and operational change |
+| Dataset 2 — Awareness campaigns | Results and indicators of security campaigns | 7 | Monthly | Refresh compatible with the campaign tracking cycle |
+| Dataset 3 — Policy exceptions | Policy exceptions and periodic consolidation information | 5 | Weekly | Data with lower refresh need and weekly cycle tracking |
+
+Segmenting the datasets also helps to:
+
+- reduce unnecessary refreshes;
+- organise content by process and audience;
+- simplify model administration;
+- better control performance;
+- apply access permissions more appropriately;
+- align refresh frequencies with the real need of each domain.
+
+#### Semantic model evolution
+
+In an early stage, the semantic model did not follow a clear criterion for organising relationships between tables. That structure made navigation, measure maintenance and understanding of dependencies between facts, dimensions and auxiliary tables harder.
+
+| Initial model |  | Reorganised model |  | Final model |
+|---|:---:|---|:---:|---|
+| <img src="assets/architecture/01_Modelo_Semantico_1.png" alt="Initial semantic model" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_2.png" alt="Reorganised semantic model" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_3.png" alt="Final semantic model" width="240"> |
+
+As an evolution, the model was reorganised into a star schema, with tables grouped by purpose — facts, dimensions, portfolios, users and auxiliaries — and new fact tables automatically attached to the matching dimension.
+
+![Process flowchart](assets/architecture/01_Modelo_Semantico_4.png)
+
+This reorganisation delivered:
+
+- clearer relationships;
+- better separation of responsibilities between tables;
+- a structure that is easier to navigate and maintain;
+- greater coherence in data organisation;
+- better understanding of the model's dependencies;
+- a more adequate basis for segmenting datasets by refresh frequency.
+
+Two additional datasets were then split from the main model to serve domains with different refresh needs. The result was an architecture with three independent datasets, each associated with its own purpose, audience and cadence.
+
+### 5. Quality and security controls
+
+The quality layer was structured to identify and track, in every cycle:
+
+- empty mandatory fields;
+- duplicated business keys;
+- invalid dates or dates in inconsistent order;
+- inconsistent status values or values outside the approved domain;
+- orphan records without a valid dimension reference;
+- divergences between related sources;
+- information outdated relative to the dataset cadence;
+- overdue items in governance processes;
+- incomplete rows that should not reach analytical consumption;
+- alignment between metric definitions and DAX measures.
+
+The verification results feed two operational panels. The **Overdue Items Panel** lists items in arrears per governance list. The **Blank Rows Panel** applies a completeness filter and offers a direct correction action. Nothing incomplete reaches a dashboard.
+
+![Process flowchart](assets/improvements/03_Automacoes_2_Monitoramento.png)
+
+#### Access security with RLS
+
+A second security line was applied through **Row-Level Security (RLS)** to segment data access according to each user's profile and responsibility.
+
+The implementation allows:
+
+- controlling which records each user can see;
+- restricting access by area, process or responsibility;
+- letting managers see their teams' information;
+- preventing a user from accessing records outside their scope;
+- applying the principle of least privilege;
+- centralising access rules in the semantic model;
+- preserving a personalised analysis experience per profile.
+
+RLS does not replace platform access controls. It works as an additional security layer applied at the row level of the data, complementing workspace, dataset, report and environment permissions.
+
+### 6. Dashboards and monitoring
+
+The consumption layer delivers 44 dashboards for different audiences and needs, including:
+
+- executive tracking;
+- controls and remediation;
+- audits and testing;
+- risks and exceptions;
+- key risk indicators;
+- key performance indicators;
+- awareness campaigns;
+- overdue items and data quality;
+- team and manager level tracking.
+
+![Process flowchart](assets/architecture/02_Integracao_ServiceNow.png)
+
+### Executive report evolution
+
+Previously, the executive report was assembled as static PowerPoint slides. The team had to check different dashboards, locate updated percentages and figures, and transfer that information manually into the presentation.
+
+Two fronts changed the process. The operational report became a governed dashboard with status views per discipline. And the executive presentation started embedding Power BI dashboards, so the main indicators refresh automatically from the dataset, reducing the time spent searching, checking and transcribing figures manually.
+
+The executive narrative is still adjusted manually, since it depends on the context and interpretation of the period. To support this step, the text is kept in a SharePoint list connected to the dataset. This way, the dashboard presents refreshed indicators alongside the matching narrative, keeping the flexibility required for executive communication without losing data automation.
+
+This flow combines:
+
+- Power BI dashboards embedded in slides;
+- automatic refresh of indicators from the datasets;
+- reduced manual consolidation of percentages and figures;
+- SharePoint list as the source of executive text;
+- separation between automated data and management interpretation;
+- greater consistency between the dashboard and the presentation used with leadership.
+
+![Process flowchart](assets/improvements/04_Paineis_Status_Report.png)
 
 ## Data model
 
-A possible public data model includes the following generic entities:
+The model was organised into generic analytical entities, such as:
 
-- `fact_controls`;
+- control facts;
+- action plan facts;
+- audit facts;
+- policy exception facts;
+- awareness campaign facts;
+- date dimensions;
+- process dimensions;
+- owner dimensions;
+- risk dimensions;
+- status dimensions;
+- origin dimensions;
+- quality results;
+- metric definitions;
+- auxiliary security and access tables.
 
-- `fact_action_plans`;
-
-- `fact_audits`;
-
-- `fact_policy_exceptions`;
-
-- `fact_awareness_campaigns`;
-
-- `dim_date`;
-
-- `dim_process`;
-
-- `dim_owner`;
-
-- `dim_risk`;
-
-- `dim_status`;
-
-- `dim_source`;
-
-- `quality_results`;
-
-- `metric_definitions`.
-
-Each table should document:
+Each table or entity was documented with:
 
 - business purpose;
-
-- grain;
-
+- granularity;
 - primary key;
-
-- important foreign keys;
-
+- main foreign keys;
 - refresh frequency;
-
 - data owner;
-
 - quality rules;
-
+- security application;
 - known limitations.
 
-## Quality and validation strategy
+## Operational impact
 
-The public version should include automated tests for the most important business rules, including:
+The gains below were measured in the project environment, across four initiatives.
 
-- required fields are not empty;
+| Initiative | Annual gain | FTE recovered |
+| --- | --- | --- |
+| Governance status report consolidation | 312 h | 0.15 |
+| Phishing campaign consolidation | 47 h | 0.024 |
+| Policy exception tracking | 40 h | 0.02 |
+| Web-only model consumption | 21 h | 0.011 |
+| **Total** | **420 h** | **0.205** |
 
-- business keys are unique where expected;
+The values represent hours of operational work returned to the team. They are not a financial metric or an audited gain.
 
-- dates are valid and ordered correctly;
+## Technologies and tools
 
-- status values belong to the approved domain;
+- Power Query;
+- Power Automate;
+- Microsoft Power BI;
+- DAX;
+- SharePoint;
+- OneDrive;
+- semantic models;
+- star schema;
+- Row-Level Security (RLS);
+- refresh automations;
+- tabular sources and structured lists.
 
-- fact records have valid dimension references;
+## Repository scope
 
-- risk categories use the documented scale;
+This is a documentation repository. It contains architecture description, technical decisions and visual records.
 
-- source reconciliation differences are reported;
-
-- metric definitions match the implemented calculations.
-
-Example validation result:
-
-```
-Dataset: policy_exceptions
-Run ID: 2026-portfolio-demo-001
-Rows received: 1,000
-Rows accepted: 972
-Rows rejected: 28
-Quality score: 97.2%
-Critical issues: 0
-Warnings: 3
-```
-
-The figures above are illustrative only. Replace them with values produced by the public synthetic dataset.
-
-## Measuring operational impact
-
-The original initiative demonstrated value through reduced manual consolidation and automated reporting activities. In the public version, impact should be measured with a reproducible before-and-after scenario:
-
-| Activity | Manual baseline | Automated process | Improvement |
-| --- | --- | --- | --- |
-| Source consolidation | To be measured | To be measured | To be calculated |
-| Data-quality review | To be measured | To be measured | To be calculated |
-| Report preparation | To be measured | To be measured | To be calculated |
-| Reconciliation | To be measured | To be measured | To be calculated |
-
-Do not copy internal productivity figures into the public repository unless their publication has been explicitly authorized.
-
-## Local setup
-
-### Requirements
-
-- Python 3.11 or newer;
-
-- Git;
-
-- optional: Docker;
-
-- optional: Power BI Desktop or another compatible visualization tool if a dashboard file is included separately.
-
-### Installation
-
-```bash
-git clone https://github.com/<your-username>/is-governance-analytics.git
-cd is-governance-analytics
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-pip install -e ".[dev]"
-```
-
-### Configuration
-
-Copy the example configuration file:
-
-```bash
-cp .env.example .env
-```
-
-Never place credentials, access tokens, internal URLs or corporate connection strings in `.env`, notebooks or committed files.
-
-### Generate sample data
-
-```bash
-python -m pipeline.generate_sample_data
-```
-
-### Run validation
-
-```bash
-python -m pipeline.validate
-```
-
-### Run the transformation pipeline
-
-```bash
-python -m pipeline.run
-```
-
-### Run tests
-
-```bash
-pytest
-```
-
-### Start the dashboard
-
-```bash
-streamlit run app/dashboard/main.py
-```
-
-The commands above are a target interface for the public version. They must be updated to match the actual implementation before publication.
-
-## Security, privacy and responsible publication
-
-The original documentation contains an `INTERNAL USE ONLY` classification. Before publishing any repository or screenshot, perform a release review.
-
-The public repository must exclude:
-
-- corporate source files;
-
-- personal or employee data;
-
-- internal system names and URLs;
-
-- access-control details;
-
-- credentials and API keys;
-
-- proprietary business rules;
-
-- internal screenshots;
-
-- exact operational counts when they are confidential;
-
-- exported dashboards containing organizational information.
-
-Use synthetic data, generic source labels and recreated dashboard screenshots. If the project is based on professional experience, describe it as a **sanitized portfolio case study** and clearly distinguish:
-
-- what was implemented in the original environment;
-
-- what is reproduced in this repository;
-
-- what is illustrative;
-
-- what cannot be disclosed.
+It does not include executable source code, `.pbix` files, connection definitions, credentials, datasets, extracts or any operational data. The environment is proprietary and is not distributed.
 
 ## Limitations
 
-This portfolio version does not claim to reproduce the original corporate environment. It does not provide:
+- The implementation runs entirely on low-code tools, without a version-controlled pipeline in code.
+- There is no dedicated storage layer with history, partitioning or data versioning.
+- The operating model is manual: no CI/CD, automated tests or instrumented observability.
+- The environment is proprietary/institutional, which prevents a public demonstration of the solution running.
 
-- access to enterprise systems;
+## Next steps
 
-- production credentials;
+- adopt a dedicated database for the analytics layer;
+- version the transformation layer in code, with declarative tests and continuous integration;
+- build a dedicated storage layer with history and partitioning;
+- instrument observability to monitor runs, failures and volumes.
 
-- real organizational data;
+## Data, privacy and security
 
-- a complete enterprise data platform;
+No real corporate data is published in this repository. All information is fictitious, synthetic, generalised or recreated for portfolio purposes.
 
-- formal certification or compliance evidence;
+Images were censored or rebuilt to prevent exposure of personal data, employee names, real identifiers, internal URLs, credentials, corporate environment names, proprietary rules and confidential organisational information.
 
-- production-level service guarantees.
+## Repository structure
 
-The solution is a portfolio demonstration of architecture, analytics engineering and governance practices.
-
-## Roadmap
-
-- [ ] Add synthetic source generators;
-
-- [ ] Add schema validation and data contracts;
-
-- [ ] Add automated reconciliation reports;
-
-- [ ] Add a metric catalogue;
-
-- [ ] Add data lineage documentation;
-
-- [ ] Add unit and integration tests;
-
-- [ ] Add GitHub Actions for pipeline execution;
-
-- [ ] Add a Streamlit quality dashboard;
-
-- [ ] Add a public Hugging Face Space;
-
-- [ ] Add a focused schema-impact module inspired by ContractGuard;
-
-- [ ] Evaluate whether an AI assistant should be developed as a separate PolicyLens project.
+```text
+.
+├── README.md
+├── README.pt-BR.md
+├── .gitignore
+└── assets/
+    ├── architecture/
+    │   ├── 01_Modelo_Semantico_1.png      # Initial model
+    │   ├── 01_Modelo_Semantico_2.png      # Reorganised model
+    │   ├── 01_Modelo_Semantico_3.png      # Final model
+    │   ├── 01_Modelo_Semantico_4.png      # Model grouped by purpose
+    │   ├── 02_Integracao_ServiceNow.png   # GRC platform integration
+    │   ├── 03_Fluxograma.png              # Full architecture flowchart
+    │   └── 03_Fluxograma_Zoom_1.png       # Detail of the first layers
+    └── improvements/
+        ├── 01_Ambiente_DEV_PROD.png       # Environment parameter
+        ├── 02_Automacoes_1.png            # Automation flow
+        ├── 03_Automacoes_2_Monitoramento.png  # Quality panels
+        └── 04_Paineis_Status_Report.png   # Status dashboards
+```
 
 ## Author
 
-**Bruno P. Brito**
+Bruno P. Brito
 
-Data and AI generalist focused on analytics engineering, data governance, reliable data products and decision-support systems.
-
-## License
-
-Choose a license only after confirming that all code and assets are safe to publish. Synthetic data and newly written portfolio code may use an open-source license, but corporate materials must not be redistributed without authorization.
+Data generalist focused on analytics engineering, data governance, Power BI, semantic modelling, data quality and decision-support solutions.
