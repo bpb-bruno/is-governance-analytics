@@ -1,4 +1,4 @@
-# Plataforma de Analytics para Governança de Segurança da Informação
+# Arquitetura Analítica para Governança de Segurança da Informação
 
 > Implementação de referência, segura para portfólio, voltada a analytics governado, monitoramento da qualidade dos dados e automação de relatórios operacionais.
 
