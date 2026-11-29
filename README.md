@@ -1,4 +1,4 @@
-# IS Governance Analytics Platform
+# Information Security Governance Analytics Architecture
 
 > A portfolio-safe reference implementation for governed analytics, data quality monitoring and operational reporting automation.
 
