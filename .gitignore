@@ -1,6 +1,6 @@
-# ---------------------------------------------------------------
+# ===============================================================
 # Power BI / Power Query
-# ---------------------------------------------------------------
+# ===============================================================
 # Arquivos de relatório e modelo (não distribuir o ambiente proprietário)
 *.pbix
 *.pbit
@@ -17,13 +17,13 @@ localSettings.json
 cache.abf
 *.pbicache
 
-# Modelo publicado e credenciais do Power BI Service
-*.pbids
+# Credenciais e cache do Power BI Service
 .pbixlogin
 *.pbiServiceCache/
-# ---------------------------------------------------------------
+
+# ===============================================================
 # Dados e extrações
-# ---------------------------------------------------------------
+# ===============================================================
 # Nenhum dado real, extração ou base intermediária deve ser versionado
 data/
 raw/
@@ -34,44 +34,104 @@ extracts/
 *.xls
 *.xlsm
 *.parquet
+
+# JSON: bloqueado por padrão, liberado apenas em pastas de documentação
 *.json
 !assets/**/*.json
+!samples/**/*.json
+!themes/**/*.json
 
-# Exceção: CSVs de amostra documentados explicitamente no README
+# Exceções para amostras documentadas explicitamente no README
 !samples/*.csv
-# ---------------------------------------------------------------
+!samples/*.xlsx
+
+# ===============================================================
 # Segredos e configuração de ambiente
-# ---------------------------------------------------------------
+# ===============================================================
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 *.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa*
 secrets/
 credentials*
 connectionStrings*
-# ---------------------------------------------------------------
+
+# ===============================================================
+# Python
+# ===============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# ===============================================================
+# Node (Mermaid CLI, geradores de documentação, tooling JS)
+# ===============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===============================================================
+# Logs
+# ===============================================================
+*.log
+logs/
+
+# ===============================================================
+# Arquivos compactados
+# ===============================================================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# ===============================================================
 # Office e arquivos temporários
-# ---------------------------------------------------------------
+# ===============================================================
 ~$*
 *.tmp
 *.temp
 *.bak
 *.swp
-Thumbs.db
-desktop.ini
-# ---------------------------------------------------------------
+*.orig
+*.rej
+
+# ===============================================================
 # Sistema operacional
-# ---------------------------------------------------------------
+# ===============================================================
 .DS_Store
 ._*
 .Spotlight-V100
 .Trashes
-# ---------------------------------------------------------------
-# Editores
-# ---------------------------------------------------------------
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+System Volume Information/
+*.lnk
+
+# ===============================================================
+# Editores e IDE
+# ===============================================================
 .vscode/
+.vscode/.history/
 .idea/
+.history/
 *.sublime-workspace
 *.sublime-project
