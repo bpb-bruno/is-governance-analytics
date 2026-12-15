@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# Documentação e imagens não entram na barra de linguagem
+*.md linguist-documentation
+*.txt linguist-documentation
+assets/** linguist-detectable=false
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# Código do projeto entra na contagem
+*.py linguist-detectable=true
+*.sql linguist-detectable=true
