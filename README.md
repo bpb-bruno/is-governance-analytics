@@ -1,302 +1,302 @@
-# Arquitetura Analítica para Governança de Segurança da Informação
+# Analytics Architecture for Information Security Governance
 
-> Arquitetura ponta a ponta para integração de fontes, automação operacional, estruturação de datasets, modelagem semântica, segurança de acesso e relatórios governados.
+> End-to-end architecture for source integration, operational automation, dataset structuring, semantic modelling, access security and governed reporting.
 
-[![Status](https://img.shields.io/badge/status-estudo%20de%20caso%20para%20portf%C3%B3lio-blue)](#status-do-projeto)
-[![Foco](https://img.shields.io/badge/foco-engenharia%20anal%C3%ADtica%20%7C%20governan%C3%A7a%20de%20dados-green)](#o-que-este-projeto-demonstra)
-[![Tecnologias](https://img.shields.io/badge/tecnologias-power%20query%20%7C%20power%20bi%20%7C%20dax-orange)](#tecnologias-e-ferramentas)
+[![Status](https://img.shields.io/badge/status-portfolio%20case%20study-blue)](#project-status)
+[![Focus](https://img.shields.io/badge/focus-analytics%20engineering%20%7C%20data%20governance-green)](#what-this-project-demonstrates)
+[![Technologies](https://img.shields.io/badge/technologies-power%20query%20%7C%20power%20bi%20%7C%20dax-orange)](#technologies-and-tools)
 
-Versão em inglês: [English](README.md)
+Portuguese version: [Português](README.pt-BR.md)
 
-## Status do projeto
+## Project status
 
-Este repositório apresenta uma versão anonimizada para portfólio de uma arquitetura analítica para Governança de Segurança da Informação.
+This repository presents an anonymised portfolio version of an analytics architecture for Information Security Governance.
 
-O projeto representa um processo ponta a ponta composto por camadas de fontes, automações, transformação, datasets, modelos semânticos, controles de qualidade, segurança de acesso, monitoramento e dashboards. O Power BI é uma das camadas de entrega e consumo da arquitetura, não a totalidade da solução.
+The project represents an end-to-end process made up of layers of sources, automations, transformation, datasets, semantic models, quality controls, access security, monitoring and dashboards. Power BI is one of the delivery and consumption layers of the architecture, not the entirety of the solution.
 
-A versão publicada não contém dados corporativos reais. Os dados, nomes, exemplos e valores apresentados são sintéticos, fictícios ou generalizados para fins de demonstração. As informações apresentadas em imagens foram censuradas ou recriadas para impedir a exposição de dados, identificadores ou referências internas.
+The published version contains no real corporate data. The data, names, examples and values shown are synthetic, fictional or generalised for demonstration purposes. The information shown in images has been censored or recreated to prevent the exposure of data, identifiers or internal references.
 
-**Sobre os volumes:** este documento descreve as camadas e os padrões de arquitetura, não a escala exata do ambiente de origem. Números precisos de fontes, fluxos, tabelas e artefatos foram deliberadamente generalizados. A omissão é intencional e faz parte do critério de publicação: o que qualifica o trabalho é o desenho da solução e as decisões técnicas, não o inventário do ambiente.
+**About the volumes:** this document describes the architecture layers and patterns, not the exact scale of the source environment. Precise numbers of sources, flows, tables and artefacts have been deliberately generalised. The omission is intentional and is part of the publication criteria: what qualifies the work is the design of the solution and the technical decisions, not an inventory of the environment.
 
 <p align="center">
   <img
     src="assets/architecture/03_Fluxograma.png"
-    alt="Fluxograma da arquitetura e do processo de governança"
+    alt="Architecture and governance process flowchart"
     width="60%"
   >
 </p>
 
-## Público-alvo
+## Intended audience
 
-Este documento foi escrito para quatro leitores.
+This document was written for four readers.
 
-**Profissionais de recrutamento técnico** que precisam avaliar rapidamente o escopo e a profundidade do trabalho. Para eles, as seções "O que este projeto demonstra" e "Impacto operacional" concentram o essencial.
+**Technical recruiters** who need to assess the scope and depth of the work quickly. For them, the sections "What this project demonstrates" and "Operational impact" hold the essentials.
 
-**Arquitetos e engenheiros de dados** que querem entender decisões de modelagem, segmentação de datasets, controle de ambientes e tratamento de qualidade. Para eles, as seções de camadas e de modelo de dados entram no detalhe técnico.
+**Data architects and engineers** who want to understand modelling decisions, dataset segmentation, environment control and quality handling. For them, the layers and data model sections go into the technical detail.
 
-**Gestores de governança, risco e compliance** que buscam entender o que a solução entrega e como a informação é controlada. Para eles, as seções de fontes, qualidade e segurança de acesso são o caminho.
+**Governance, risk and compliance managers** who want to understand what the solution delivers and how information is controlled. For them, the sources, quality and access security sections are the path.
 
-**Profissionais de BI em transição para arquitetura**, que procuram um exemplo de organização em camadas aplicado a um domínio real de GRC.
+**BI professionals moving into architecture**, who are looking for an example of layered organisation applied to a real GRC domain.
 
-## O que este projeto demonstra
+## What this project demonstrates
 
-| Camada | Conteúdo |
+| Layer | Content |
 | --- | --- |
-| 1. Fontes de dados | Múltiplas origens: relatórios da plataforma de GRC, extrações de CMDB e aprovações, biblioteca de evidências, listas de governança e dados de campanhas |
-| 2. Automações | Fluxos de monitoramento, criação, atualização, exclusão, consolidação em Power Query e monitoramento isolado |
-| 3. Datasets | Modelo principal e datasets adicionais segmentados por domínio |
-| 4. Arquivos de relatório | Módulos de navegação, executivo, auditoria, governança de controles, indicadores, status de GRC, campanhas e exceções de política |
-| 5. Visões primárias | Porta de entrada de cada processo |
-| 6. Visões secundárias | Detalhe, auditoria e investigação |
+| 1. Data sources | Multiple origins: GRC platform reports, CMDB and approval extracts, evidence library, governance lists and campaign data |
+| 2. Automations | Monitoring, creation, update and deletion flows, Power Query consolidation and standalone monitoring |
+| 3. Datasets | Main model plus additional datasets segmented by domain |
+| 4. Report files | Navigation, executive, audit, control governance, indicator, GRC status, campaign and policy exception modules |
+| 5. Primary views | Entry screen for each process |
+| 6. Secondary views | Detail, audit and investigation |
 
-O resultado é um conjunto de dashboards governados alimentados por uma fonte única, com ganho medido em horas de esforço operacional devolvidas ao time, detalhado na seção de impacto.
+The result is a set of governed dashboards fed by a single source, with gains measured in hours of operational effort returned to the team, detailed in the impact section.
 
-## Problema de negócio
+## Business problem
 
-Equipes de governança frequentemente gerenciam controles, riscos, auditorias, planos de ação, exceções de políticas e campanhas de conscientização por meio de múltiplas fontes, sistemas e planilhas. Quando essas informações são consolidadas manualmente, surgem problemas recorrentes:
+Governance teams often manage controls, risks, audits, action plans, policy exceptions and awareness campaigns across multiple sources, systems and spreadsheets. When that information is consolidated manually, recurring problems appear:
 
-- registros duplicados ou inconsistentes;
-- métricas divergentes entre áreas;
-- informações incompletas ou desatualizadas;
-- baixa rastreabilidade entre uma métrica e sua origem;
-- atividades repetitivas de consolidação e preparação de relatórios;
-- dificuldade para identificar pendências e problemas de qualidade;
-- exposição de informações a usuários que não precisam acessá-las.
+- duplicate or inconsistent records;
+- metrics that diverge between areas;
+- incomplete or outdated information;
+- poor traceability between a metric and its origin;
+- repetitive consolidation and report preparation work;
+- difficulty identifying pending items and quality problems;
+- exposure of information to users who do not need access to it.
 
-A arquitetura foi estruturada para transformar fontes operacionais heterogêneas em informação analítica governada, com etapas controladas de ingestão, transformação, modelagem, validação, segurança e consumo.
+The architecture was structured to turn heterogeneous operational sources into governed analytical information, with controlled stages of ingestion, transformation, modelling, validation, security and consumption.
 
-## Objetivos da arquitetura
+## Architecture goals
 
-Os principais objetivos são:
+The main goals are:
 
-- organizar um processo analítico ponta a ponta;
-- padronizar fontes e regras de transformação;
-- estruturar datasets por domínio, audiência e necessidade de atualização;
-- aprimorar o modelo semântico e seus relacionamentos;
-- monitorar pendências, inconsistências e linhas incompletas;
-- reduzir a consolidação manual de informações;
-- controlar o acesso aos dados conforme a responsabilidade de cada usuário;
-- disponibilizar visões executivas e operacionais para apoiar decisões;
-- manter uma fonte de informação mais consistente, rastreável e governada.
+- to organise an end-to-end analytical process;
+- to standardise sources and transformation rules;
+- to structure datasets by domain, audience and refresh requirement;
+- to improve the semantic model and its relationships;
+- to monitor pending items, inconsistencies and incomplete rows;
+- to reduce manual consolidation of information;
+- to control data access according to each user's responsibility;
+- to provide executive and operational views that support decisions;
+- to maintain a more consistent, traceable and governed source of information.
 
-![Fluxograma do Processo](assets/architecture/03_Fluxograma_Zoom_1.png)
+![Process Flowchart](assets/architecture/03_Fluxograma_Zoom_1.png)
 
-## Visão geral da solução
+## Solution overview
 
-A solução está organizada em seis camadas principais:
+The solution is organised into six main layers:
 
 ```mermaid
 flowchart LR
-    A[1. Fontes de dados] --> B[2. Automações e atualizações]
-    B --> C[3. Transformação e padronização]
-    C --> D[4. Datasets e modelos semânticos]
-    D --> E[5. Controles de qualidade e segurança]
-    E --> F[6. Dashboards e monitoramento]
-    F --> G[Apoio à decisão e acompanhamento]
+    A[1. Data sources] --> B[2. Automations and refreshes]
+    B --> C[3. Transformation and standardisation]
+    C --> D[4. Datasets and semantic models]
+    D --> E[5. Quality and security controls]
+    E --> F[6. Dashboards and monitoring]
+    F --> G[Decision support and follow-up]
 ```
 
-A arquitetura combina fontes estruturadas, processos de atualização, Power Query, modelos semânticos no Power BI, medidas DAX, controles de qualidade, Row-Level Security e dashboards para diferentes públicos.
+The architecture combines structured sources, refresh processes, Power Query, semantic models in Power BI, DAX measures, quality controls, Row-Level Security and dashboards for different audiences.
 
-## Camadas da arquitetura
+## Architecture layers
 
-### 1. Fontes de dados
+### 1. Data sources
 
-As origens se organizam em grupos funcionais:
+The origins are organised into functional groups:
 
-- relatórios da plataforma de GRC: controles, tarefas de remediação, relações de aplicações e componentes, fluxo de aprovação de exceções de política e itens de configuração afetados;
-- painéis de planejamento de governança;
-- biblioteca de evidências: documentos de controle e evidências de auditoria, KRI e KPI;
-- base consolidada de campanhas de phishing e arquivo mensal de dados brutos;
-- extrações diretas de CMDB, compliance, aprovações e relação tarefa–item de configuração;
-- cronogramas e tarefas extraídos da ferramenta de planejamento de trabalho;
-- bases intermediárias de análise e consolidação;
-- listas de governança, entre planos de ação, riscos, KRIs, KPIs, controles, exceções, contas de serviço e escopo de auditoria.
+- GRC platform reports: controls, remediation tasks, application and component relationships, policy exception approval flow and affected configuration items;
+- governance planning boards;
+- evidence library: control documents and audit evidence, KRI and KPI;
+- consolidated phishing campaign base and monthly raw data archive;
+- direct extracts from CMDB, compliance, approvals and task–configuration item relationships;
+- schedules and tasks extracted from the work planning tool;
+- intermediate analysis and consolidation bases;
+- governance lists, including action plans, risks, KRIs, KPIs, controls, exceptions, service accounts and audit scope.
 
-### 2. Automações e atualizações
+### 2. Automations and refreshes
 
-Os fluxos fazem a conexão entre as fontes e as camadas de tratamento e consumo, divididos por intenção: **monitoramento**, **criação**, **atualização**, **exclusão**, **consolidação em Power Query** e **fluxos de monitoramento isolados**.
+The flows connect the sources to the processing and consumption layers, divided by intent: **monitoring**, **creation**, **update**, **deletion**, **Power Query consolidation** and **standalone monitoring flows**.
 
-Entre as responsabilidades estão a atualização de registros, a criação, alteração e exclusão controlada de itens, a identificação de pendências, o tratamento de linhas incompletas, a consolidação de arquivos e a manutenção das informações necessárias aos relatórios.
+Responsibilities include updating records, creating, changing and controlled deletion of items, identifying pending items, handling incomplete rows, consolidating files and maintaining the information the reports require.
 
-Cada processo é executado conforme a necessidade do domínio, evitando atualizar todas as informações com a mesma frequência quando isso não é necessário. Os fluxos de maior volume processam mais de mil registros e atualizam centenas de itens em poucos minutos, escrevendo apenas o que mudou — o que representou redução superior a 50% no tempo de execução.
+Each process runs according to the needs of its domain, avoiding refreshing all information at the same frequency when that is not necessary. The highest-volume flows process more than a thousand records and update hundreds of items in a few minutes, writing only what changed — which represented a reduction of over 50% in execution time.
 
-![Fluxograma do Processo](assets/improvements/02_Automacoes_1.png)
+![Process Flowchart](assets/improvements/02_Automacoes_1.png)
 
-### 3. Transformação e padronização
+### 3. Transformation and standardisation
 
-A camada de transformação foi desenvolvida com Power Query para:
+The transformation layer was built with Power Query to:
 
-- carregar fontes estruturadas e tabulares;
-- padronizar nomes de colunas e tipos de dados;
-- tratar registros ausentes e duplicados;
-- normalizar status, riscos e prioridades;
-- organizar chaves e referências;
-- consolidar fontes relacionadas;
-- preparar dados para os modelos semânticos;
-- diferenciar cargas de desenvolvimento e produção.
+- load structured and tabular sources;
+- standardise column names and data types;
+- handle missing and duplicate records;
+- normalise status, risks and priorities;
+- organise keys and references;
+- consolidate related sources;
+- prepare data for the semantic models;
+- separate development and production loads.
 
-O controle de ambiente foi implementado com um parâmetro único, `Modo`, que alterna entre DEV e PROD. Em DEV, o carregamento é limitado por uma expressão de restrição de linhas, o que reduz travamentos durante a edição e encurta o tempo de carregamento. A regra operacional é simples: DEV ao editar, PROD ao publicar.
+Environment control was implemented with a single parameter, `Modo`, that switches between DEV and PROD. In DEV, loading is limited by a row-restriction expression, which reduces lockups during editing and shortens load time. The operating rule is simple: DEV while editing, PROD when publishing.
 
-![Fluxograma do Processo](assets/improvements/01_Ambiente_DEV_PROD.png)
+![Process Flowchart](assets/improvements/01_Ambiente_DEV_PROD.png)
 
-### 4. Datasets e modelos semânticos
+### 4. Datasets and semantic models
 
-A arquitetura utiliza três datasets independentes, segmentados por domínio, audiência e necessidade de atualização. Essa separação evita que todos os processos dependam de uma única frequência de atualização e permite uma organização mais adequada do consumo analítico.
+The architecture uses three independent datasets, segmented by domain, audience and refresh requirement. That separation prevents every process from depending on a single refresh frequency and allows a more appropriate organisation of analytical consumption.
 
-| Dataset | Escopo principal | Frequência de atualização | Justificativa |
+| Dataset | Main scope | Refresh frequency | Rationale |
 | --- | --- | --- | --- |
-| Dataset 1 — Governança operacional | Controles, riscos, planos de ação, auditorias e indicadores operacionais | A cada 1 hora | Atender ao acompanhamento frequente de pendências e mudanças operacionais |
-| Dataset 2 — Campanhas de conscientização | Resultados e indicadores de campanhas de segurança | Mensal | Atualização compatível com o ciclo de acompanhamento das campanhas |
-| Dataset 3 — Exceções de política | Exceções de políticas e informações de consolidação periódica | Semanal | Dados com menor necessidade de atualização e acompanhamento por ciclo semanal |
+| Dataset 1 — Operational governance | Controls, risks, action plans, audits and operational indicators | Every hour | Supports frequent follow-up of pending items and operational changes |
+| Dataset 2 — Awareness campaigns | Results and indicators from security campaigns | Monthly | Refresh aligned with the campaign follow-up cycle |
+| Dataset 3 — Policy exceptions | Policy exceptions and periodic consolidation information | Weekly | Data with lower refresh need, followed on a weekly cycle |
 
-A segmentação dos datasets também contribui para:
+Dataset segmentation also helps to:
 
-- reduzir atualizações desnecessárias;
-- organizar o conteúdo por processo e audiência;
-- facilitar a administração do modelo;
-- controlar melhor a performance;
-- aplicar permissões de acesso de maneira mais adequada;
-- tornar as frequências de atualização compatíveis com a necessidade real de cada domínio.
+- reduce unnecessary refreshes;
+- organise content by process and audience;
+- simplify model administration;
+- better control performance;
+- apply access permissions more appropriately;
+- align refresh frequencies with the real need of each domain.
 
-#### Evolução do modelo semântico
+#### Semantic model evolution
 
-Em uma etapa inicial, o modelo semântico não seguia um critério claro de organização dos relacionamentos entre tabelas. Essa estrutura dificultava a navegação pelo modelo, a manutenção das medidas e a compreensão das dependências entre fatos, dimensões e tabelas auxiliares.
+At an early stage, the semantic model did not follow a clear criterion for organising the relationships between tables. That structure made it hard to navigate the model, maintain the measures and understand the dependencies between facts, dimensions and auxiliary tables.
 
-| Modelo inicial |  | Modelo reorganizado |  | Modelo final |
+| Initial model |  | Reorganised model |  | Final model |
 |---|:---:|---|:---:|---|
-| <img src="assets/architecture/01_Modelo_Semantico_1.png" alt="Modelo semântico inicial" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_2.png" alt="Modelo semântico reorganizado" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_3.png" alt="Modelo semântico final" width="240"> |
+| <img src="assets/architecture/01_Modelo_Semantico_1.png" alt="Initial semantic model" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_2.png" alt="Reorganised semantic model" width="240"> | **→** | <img src="assets/architecture/01_Modelo_Semantico_3.png" alt="Final semantic model" width="240"> |
 
-Como evolução, o modelo foi reorganizado em esquema estrela, com as tabelas agrupadas por propósito — fatos, dimensões, portfólios, usuários e auxiliares — e os novos fatos passaram a ser associados automaticamente à dimensão correspondente.
+As an evolution, the model was reorganised into a star schema, with tables grouped by purpose — facts, dimensions, portfolios, users and auxiliary tables — and new facts automatically associated with the corresponding dimension.
 
-![Fluxograma do Processo](assets/architecture/01_Modelo_Semantico_4.png)
+![Process Flowchart](assets/architecture/01_Modelo_Semantico_4.png)
 
-Essa reorganização proporcionou:
+This reorganisation delivered:
 
-- relacionamentos mais claros;
-- melhor separação de responsabilidades entre tabelas;
-- estrutura mais fácil de navegar e manter;
-- maior coerência na organização dos dados;
-- melhor compreensão das dependências do modelo;
-- base mais adequada para segmentar os datasets conforme a frequência de atualização.
+- clearer relationships;
+- better separation of responsibilities between tables;
+- a structure that is easier to navigate and maintain;
+- greater coherence in how data is organised;
+- better understanding of the model dependencies;
+- a more suitable base for segmenting datasets by refresh frequency.
 
-Na sequência, dois datasets adicionais foram segmentados a partir do modelo principal para atender domínios com necessidades de atualização diferentes. O resultado foi uma arquitetura com três datasets independentes, cada um associado à sua finalidade, audiência e periodicidade.
+Next, two additional datasets were segmented from the main model to serve domains with different refresh requirements. The result was an architecture with three independent datasets, each tied to its own purpose, audience and periodicity.
 
-### 5. Controles de qualidade e segurança
+### 5. Quality and security controls
 
-A camada de qualidade foi estruturada para identificar e acompanhar, em cada ciclo:
+The quality layer was structured to identify and track, in every cycle:
 
-- campos obrigatórios vazios;
-- chaves de negócio duplicadas;
-- datas inválidas ou em ordem incoerente;
-- valores de status inconsistentes ou fora do domínio aprovado;
-- registros órfãos, sem referência válida nas dimensões;
-- divergências entre fontes relacionadas;
-- informações desatualizadas em relação à periodicidade do dataset;
-- pendências em processos de governança;
-- linhas incompletas que não deveriam chegar ao consumo analítico;
-- correspondência entre definições de métricas e medidas DAX.
+- empty mandatory fields;
+- duplicate business keys;
+- invalid or out-of-order dates;
+- inconsistent status values or values outside the approved domain;
+- orphan records without a valid reference in the dimensions;
+- divergences between related sources;
+- information that is outdated relative to the dataset's periodicity;
+- pending items in governance processes;
+- incomplete rows that should not reach analytical consumption;
+- consistency between metric definitions and DAX measures.
 
-Os resultados das verificações alimentam dois painéis operacionais. O **Painel de Pendências** lista os itens em atraso por lista de governança. O **Painel de Linhas em Branco** aplica filtro de completude e oferece ação direta de correção. Nada incompleto chega ao dashboard.
+The results of these checks feed two operational panels. The **Pending Items Panel** lists overdue items by governance list. The **Blank Rows Panel** applies a completeness filter and offers a direct correction action. Nothing incomplete reaches the dashboard.
 
-![Fluxograma do Processo](assets/improvements/03_Automacoes_2_Monitoramento.png)
+![Process Flowchart](assets/improvements/03_Automacoes_2_Monitoramento.png)
 
-#### Segurança de acesso com RLS
+#### Access security with RLS
 
-Foi aplicada uma segunda linha de segurança por meio de **Row-Level Security (RLS)** para segmentar o acesso aos dados conforme o perfil e a responsabilidade de cada usuário.
+A second security line was applied through **Row-Level Security (RLS)** to segment data access according to each user's profile and responsibility.
 
-A implementação permite:
+The implementation allows you to:
 
-- controlar quais registros cada usuário pode visualizar;
-- restringir o acesso conforme a área, processo ou responsabilidade;
-- permitir que gestores visualizem as informações das suas respectivas equipes;
-- evitar que um usuário tenha acesso a registros fora do seu escopo;
-- aplicar o princípio do menor privilégio;
-- centralizar regras de acesso no modelo semântico;
-- preservar uma experiência de análise personalizada por perfil.
+- control which records each user can see;
+- restrict access by area, process or responsibility;
+- let managers see information for their own teams;
+- prevent a user from accessing records outside their scope;
+- apply the principle of least privilege;
+- centralise access rules in the semantic model;
+- preserve a personalised analysis experience per profile.
 
-A RLS não substitui os controles de acesso da plataforma. Ela funciona como uma camada adicional de segurança aplicada ao nível de linha dos dados, complementando as permissões de workspace, dataset, relatório e ambiente.
+RLS does not replace the platform's access controls. It works as an additional security layer applied at the row level of the data, complementing workspace, dataset, report and environment permissions.
 
-### 6. Dashboards e monitoramento
+### 6. Dashboards and monitoring
 
-A camada de consumo disponibiliza dashboards para diferentes públicos e necessidades, incluindo:
+The consumption layer provides dashboards for different audiences and needs, including:
 
-- acompanhamento executivo;
-- controles e remediações;
-- auditorias e testes;
-- riscos e exceções;
-- indicadores-chave de risco;
-- indicadores-chave de desempenho;
-- campanhas de conscientização;
-- pendências e qualidade dos dados;
-- acompanhamento por equipe e gestor.
+- executive follow-up;
+- controls and remediation;
+- audits and testing;
+- risks and exceptions;
+- key risk indicators;
+- key performance indicators;
+- awareness campaigns;
+- pending items and data quality;
+- team and manager follow-up.
 
-![Fluxograma do Processo](assets/architecture/02_Integracao_ServiceNow.png)
+![Process Flowchart](assets/architecture/02_Integracao_ServiceNow.png)
 
-### Evolução do relatório executivo
+### Evolution of the executive report
 
-Anteriormente, o relatório executivo era montado em slides estáticos do PowerPoint. O time precisava consultar diferentes dashboards, localizar percentuais e números atualizados e transferir manualmente essas informações para a apresentação.
+The executive report used to be assembled in static PowerPoint slides. The team had to consult different dashboards, locate updated percentages and numbers, and transfer that information manually into the presentation.
 
-Em duas frentes, o processo mudou. O relatório operacional passou a ser um dashboard governado, com as visões de status por disciplina. E a apresentação executiva passou a incorporar dashboards do Power BI, de modo que os principais indicadores se atualizam automaticamente a partir do dataset, reduzindo o tempo gasto na busca, conferência e transcrição manual de números.
+The process changed on two fronts. The operational report became a governed dashboard, with status views by discipline. And the executive presentation began embedding Power BI dashboards, so the main indicators refresh automatically from the dataset, reducing the time spent searching for, checking and manually transcribing numbers.
 
-A narrativa executiva continua sendo ajustada manualmente, pois depende do contexto e da interpretação do período. Para apoiar essa etapa, o texto é mantido em uma lista do SharePoint conectada ao dataset. Assim, o dashboard apresenta os indicadores atualizados junto com a narrativa correspondente, mantendo a flexibilidade necessária para a comunicação executiva sem perder a automatização dos dados.
+The executive narrative is still adjusted by hand, because it depends on the context and the interpretation of the period. To support that step, the text is kept in a SharePoint list connected to the dataset. The dashboard then presents the updated indicators together with the corresponding narrative, keeping the flexibility executive communication needs without losing data automation.
 
-Esse fluxo combina:
+This flow combines:
 
-- dashboards do Power BI incorporados aos slides;
-- atualização automática dos indicadores a partir dos datasets;
-- redução da consolidação manual de percentuais e números;
-- lista do SharePoint como fonte do texto executivo;
-- separação entre dados automatizados e interpretação gerencial;
-- maior consistência entre o dashboard e a apresentação utilizada com a diretoria.
+- Power BI dashboards embedded in slides;
+- automatic indicator refresh from the datasets;
+- less manual consolidation of percentages and numbers;
+- a SharePoint list as the source of the executive text;
+- separation between automated data and managerial interpretation;
+- greater consistency between the dashboard and the presentation used with the board.
 
-![Fluxograma do Processo](assets/improvements/04_Paineis_Status_Report.png)
+![Process Flowchart](assets/improvements/04_Paineis_Status_Report.png)
 
-## Modelo de dados
+## Data model
 
-O modelo foi organizado em entidades analíticas genéricas, como:
+The model was organised into generic analytical entities, such as:
 
-- fatos de controles;
-- fatos de planos de ação;
-- fatos de auditorias;
-- fatos de exceções de políticas;
-- fatos de campanhas de conscientização;
-- dimensões de data;
-- dimensões de processo;
-- dimensões de responsáveis;
-- dimensões de risco;
-- dimensões de status;
-- dimensões de origem;
-- resultados de qualidade;
-- definições de métricas;
-- tabelas auxiliares de segurança e acesso.
+- control facts;
+- action plan facts;
+- audit facts;
+- policy exception facts;
+- awareness campaign facts;
+- date dimensions;
+- process dimensions;
+- owner dimensions;
+- risk dimensions;
+- status dimensions;
+- source dimensions;
+- quality results;
+- metric definitions;
+- auxiliary security and access tables.
 
-Cada tabela ou entidade foi documentada com:
+Each table or entity was documented with:
 
-- finalidade de negócio;
-- granularidade;
-- chave primária;
-- principais chaves estrangeiras;
-- frequência de atualização;
-- responsável pelo dado;
-- regras de qualidade;
-- aplicação de segurança;
-- limitações conhecidas.
+- business purpose;
+- granularity;
+- primary key;
+- main foreign keys;
+- refresh frequency;
+- data owner;
+- quality rules;
+- security application;
+- known limitations.
 
-## Impacto operacional
+## Operational impact
 
-Os ganhos abaixo foram medidos no ambiente do projeto, somando quatro iniciativas.
+The gains below were measured in the project environment, across four initiatives.
 
-| Iniciativa | Ganho anual |
+| Initiative | Annual gain |
 | --- | --- |
-| Consolidação do relatório de status de governança | 312 h |
-| Consolidação das campanhas de phishing | 47 h |
-| Acompanhamento de exceções de política | 40 h |
-| Consumo do modelo apenas na web | 21 h |
+| Consolidation of the governance status report | 312 h |
+| Consolidation of phishing campaigns | 47 h |
+| Follow-up of policy exceptions | 40 h |
+| Consuming the model on the web only | 21 h |
 | **Total** | **420 h** |
 
-Os valores representam horas de trabalho operacional devolvidas ao time. Não constituem métrica financeira nem ganho auditado.
+The values represent hours of operational work returned to the team. They are not a financial metric or an audited gain.
 
-## Tecnologias e ferramentas
+## Technologies and tools
 
 - Power Query;
 - Power Automate;
@@ -304,41 +304,41 @@ Os valores representam horas de trabalho operacional devolvidas ao time. Não co
 - DAX;
 - SharePoint;
 - OneDrive;
-- modelos semânticos;
-- esquema estrela;
+- semantic models;
+- star schema;
 - Row-Level Security (RLS);
-- automações de atualização;
-- fontes tabulares e listas estruturadas.
+- refresh automations;
+- tabular sources and structured lists.
 
-## Escopo do repositório
+## Repository scope
 
-Este repositório é documental. Ele contém descrição de arquitetura, decisões técnicas e registros visuais.
+This repository is documentary. It contains architecture description, technical decisions and visual records.
 
-Não estão incluídos código-fonte executável, arquivos `.pbix`, definições de conexão, credenciais, datasets, extrações ou qualquer dado operacional. O ambiente é proprietário e não é distribuído.
+It does not include executable source code, `.pbix` files, connection definitions, credentials, datasets, extracts or any operational data. The environment is proprietary and is not distributed.
 
-## Limitações
+## Limitations
 
-- A implementação roda integralmente em ferramentas low-code, sem pipeline versionado em código.
-- Não há camada de armazenamento dedicada com histórico, particionamento ou versionamento de dados.
-- A operação é manual: não há CI/CD, testes automatizados nem observabilidade instrumentada.
-- O ambiente é proprietário/institucional, o que impede demonstração pública da solução em execução.
+- The implementation runs entirely on low-code tools, with no pipeline versioned in code.
+- There is no dedicated storage layer with data history, partitioning or versioning.
+- Operation is manual: there is no CI/CD, no automated tests and no instrumented observability.
+- The environment is proprietary/institutional, which prevents a public demonstration of the solution running.
 
-## Próximos passos
+## Next steps
 
-- adotar um banco de dados próprio para a camada analítica;
-- versionar a camada de transformação em código, com testes declarativos e integração contínua;
-- criar uma camada de armazenamento dedicada, com histórico e particionamento;
-- instrumentar observabilidade para monitorar execuções, falhas e volumes.
+- adopt a dedicated database for the analytical layer;
+- version the transformation layer in code, with declarative tests and continuous integration;
+- create a dedicated storage layer with history and partitioning;
+- instrument observability to monitor runs, failures and volumes.
 
-## Dados, privacidade e segurança
+## Data, privacy and security
 
-Nenhum dado corporativo real é publicado neste repositório. As informações são fictícias, sintéticas, generalizadas ou recriadas para fins de portfólio.
+No real corporate data is published in this repository. The information is fictional, synthetic, generalised or recreated for portfolio purposes.
 
-As imagens foram censuradas ou reconstruídas para evitar a exposição de dados pessoais, nomes de colaboradores, identificadores reais, URLs internas, credenciais, nomes de ambientes corporativos, regras proprietárias e informações organizacionais confidenciais.
+The images were censored or rebuilt to avoid exposing personal data, employee names, real identifiers, internal URLs, credentials, corporate environment names, proprietary rules and confidential organisational information.
 
-Nenhum prestador de serviço de auditoria, cliente, fornecedor ou instituição é identificado. Referências a terceiros foram substituídas por rótulos genéricos, e os volumes quantitativos do ambiente de origem foram generalizados de forma intencional.
+No audit service provider, client, supplier or institution is identified. References to third parties were replaced with generic labels, and the quantitative volumes of the source environment were intentionally generalised.
 
-## Estrutura de diretórios
+## Directory structure
 
 ```text
 .
@@ -347,22 +347,22 @@ Nenhum prestador de serviço de auditoria, cliente, fornecedor ou instituição 
 ├── .gitignore
 └── assets/
     ├── architecture/
-    │   ├── 01_Modelo_Semantico_1.png      # Modelo inicial
-    │   ├── 01_Modelo_Semantico_2.png      # Modelo reorganizado
-    │   ├── 01_Modelo_Semantico_3.png      # Modelo final
-    │   ├── 01_Modelo_Semantico_4.png      # Modelo agrupado por propósito
-    │   ├── 02_Integracao_ServiceNow.png   # Integração com a plataforma de GRC
-    │   ├── 03_Fluxograma.png              # Fluxograma completo da arquitetura
-    │   └── 03_Fluxograma_Zoom_1.png       # Detalhe das camadas iniciais
+    │   ├── 01_Modelo_Semantico_1.png      # Initial model
+    │   ├── 01_Modelo_Semantico_2.png      # Reorganised model
+    │   ├── 01_Modelo_Semantico_3.png      # Final model
+    │   ├── 01_Modelo_Semantico_4.png      # Grouped by purpose
+    │   ├── 02_Integracao_ServiceNow.png   # GRC platform integration
+    │   ├── 03_Fluxograma.png              # Full architecture flowchart
+    │   └── 03_Fluxograma_Zoom_1.png       # Detail of the first layers
     └── improvements/
-        ├── 01_Ambiente_DEV_PROD.png       # Parâmetro de ambiente
-        ├── 02_Automacoes_1.png            # Fluxo de automação
-        ├── 03_Automacoes_2_Monitoramento.png  # Painéis de qualidade
-        └── 04_Paineis_Status_Report.png   # Painéis de status
+        ├── 01_Ambiente_DEV_PROD.png       # Environment parameter
+        ├── 02_Automacoes_1.png            # Automation flow
+        ├── 03_Automacoes_2_Monitoramento.png  # Quality panels
+        └── 04_Paineis_Status_Report.png   # Status panels
 ```
 
-## Autor
+## Author
 
 Bruno P. Brito
 
-Profissional generalista de Dados, com foco em engenharia analítica, governança de dados, Power BI, modelagem semântica, qualidade de dados e soluções de apoio à decisão.
+Data generalist with a focus on analytics engineering, data governance, Power BI, semantic modelling, data quality and decision-support solutions.
